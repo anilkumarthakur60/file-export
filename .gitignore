@@ -1,3 +1,10 @@
 composer.lock
 vendor
 .idea
+.phpunit.result.cache
+.phpunit.cache
+.pest
+.pest.cache
+node_modules
+docs/.vitepress/dist
+docs/.vitepress/cache
