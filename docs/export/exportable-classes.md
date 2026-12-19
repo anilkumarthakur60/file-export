@@ -22,8 +22,8 @@ interface Exportable
 
 Two methods:
 
-- **`headers()`** — the column labels.
-- **`map(mixed $row)`** — maps one row (model or array) to cell values, in header order.
+- **`headers()`** - the column labels.
+- **`map(mixed $row)`** - maps one row (model or array) to cell values, in header order.
 
 ## Define one
 
@@ -65,7 +65,7 @@ The source may be:
 
 ## Combine with runtime options
 
-`fromExportable()` sets only headers and mapping — everything else still chains as usual:
+`fromExportable()` sets only headers and mapping - everything else still chains as usual:
 
 ```php
 $exporter->fromExportable(new UserExport, User::query())
@@ -77,12 +77,12 @@ $exporter->fromExportable(new UserExport, User::query())
 
 ## When to use this vs. inline mapping
 
-- **Inline `withMapping()`** — one-off exports; least ceremony.
-- **`Exportable` class** — the definition is reused, needs its own tests, or is complex enough to
+- **Inline `withMapping()`** - one-off exports; least ceremony.
+- **`Exportable` class** - the definition is reused, needs its own tests, or is complex enough to
   warrant a name. This is the closest analog to a Laravel-Excel "export class", but scoped to just
   headers + mapping.
 
 ::: tip
-Keep `Exportable` classes free of side effects — they should be pure transformations of a row. Put
+Keep `Exportable` classes free of side effects - they should be pure transformations of a row. Put
 data-fetching in the query you pass as the source, not in `map()`.
 :::

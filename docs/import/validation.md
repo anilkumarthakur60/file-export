@@ -3,7 +3,7 @@
 Validate each row against Laravel validation rules before it is consumed or persisted. Optionally
 transform rows first, and collect failures instead of throwing.
 
-## Rules — `ValidatesRows`
+## Rules - `ValidatesRows`
 
 ```php
 /** @return array<string, mixed> */
@@ -37,7 +37,7 @@ class UserImport implements MapsToModel, UsesHeadingRow, ValidatesRows
 }
 ```
 
-The rule keys match the row's array keys — the slugged heading labels when `UsesHeadingRow` is used,
+The rule keys match the row's array keys - the slugged heading labels when `UsesHeadingRow` is used,
 or numeric indexes otherwise.
 
 ::: warning Default behavior throws
@@ -46,13 +46,13 @@ Without `SkipsOnFailure`, the first failing row throws
 collect failures and continue.
 :::
 
-## Transform before validating — `PreparesForValidation`
+## Transform before validating - `PreparesForValidation`
 
 ```php
 public function prepareForValidation(array $row, int $index): array;
 ```
 
-Mutate a row before it is validated and consumed — trim whitespace, normalize casing, coerce types,
+Mutate a row before it is validated and consumed - trim whitespace, normalize casing, coerce types,
 supply defaults:
 
 ```php
@@ -82,7 +82,7 @@ class UserImport implements MapsToModel, UsesHeadingRow, ValidatesRows, Prepares
 `$index` is the row index (`0` for `MapsCells`). The transformed row is what gets validated,
 persisted, and delivered.
 
-## Collect failures — `SkipsOnFailure`
+## Collect failures - `SkipsOnFailure`
 
 ```php
 public function onFailure(array $failures): void;   // Failure[]
@@ -138,7 +138,7 @@ For each row the reader runs, in order:
 1. Build the row (with heading keys if `UsesHeadingRow`).
 2. Skip if empty (when `SkipsEmptyRows`).
 3. `prepareForValidation()` (when `PreparesForValidation`).
-4. Validate against `rules()` (when `ValidatesRows`) — on failure, record via `onFailure()` and skip,
+4. Validate against `rules()` (when `ValidatesRows`) - on failure, record via `onFailure()` and skip,
    or throw.
 5. `onRow()` (when `HandlesEachRow`).
 6. Map to model and buffer/persist (when `MapsToModel`).

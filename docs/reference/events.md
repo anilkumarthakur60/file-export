@@ -46,7 +46,7 @@ public function __construct(
 ```
 
 ### `ExportCompleted`
-Fired after an export finishes writing to disk — on both the synchronous `store()` path and the
+Fired after an export finishes writing to disk - on both the synchronous `store()` path and the
 queued path. Also uses `SerializesModels`.
 
 ```php
@@ -97,9 +97,9 @@ public function __construct(
 
 ## Payload types
 
-- `Spreadsheet`, `Worksheet` — `PhpOffice\PhpSpreadsheet`.
-- `ExportDocument` — `Anil\FileExport\Engine\ExportDocument`.
-- `ExportSheet` — `Anil\FileExport\Engine\Contracts\ExportSheet`.
-- `ExportResult` — `Anil\FileExport\DataTransferObjects\ExportResult`.
+- `Spreadsheet`, `Worksheet` - `PhpOffice\PhpSpreadsheet`.
+- `ExportDocument` - `Anil\FileExport\Engine\ExportDocument`.
+- `ExportSheet` - `Anil\FileExport\Engine\Contracts\ExportSheet`.
+- `ExportResult` - `Anil\FileExport\DataTransferObjects\ExportResult`.
 
 See [Events](/delivery/events) for lifecycle order and usage examples.

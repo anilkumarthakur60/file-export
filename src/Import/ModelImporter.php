@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Throwable;
 
 /**
- * Persists rows mapped to models — buffering for batch inserts, and applying
+ * Persists rows mapped to models - buffering for batch inserts, and applying
  * upsert / insert-or-ignore semantics when the importable opts in.
  */
 final class ModelImporter

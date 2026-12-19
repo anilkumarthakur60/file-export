@@ -102,7 +102,7 @@ final class SheetBuilder
      * Set an Eloquent query as the data source (memory-efficient, chunked).
      *
      * Pass a factory closure (e.g. fn () => User::query()) instead of a live
-     * builder when the export will be queued — a live builder holds a database
+     * builder when the export will be queued - a live builder holds a database
      * connection that cannot be serialized onto a queue.
      *
      * @param  EloquentBuilder<\Illuminate\Database\Eloquent\Model>|Relation<\Illuminate\Database\Eloquent\Model, \Illuminate\Database\Eloquent\Model, mixed>|(Closure(): (EloquentBuilder<\Illuminate\Database\Eloquent\Model>|Relation<\Illuminate\Database\Eloquent\Model, \Illuminate\Database\Eloquent\Model, mixed>))  $builder
@@ -442,7 +442,7 @@ final class SheetBuilder
     }
 
     /**
-     * Validate, enforce the row limit, and build the export — auto-splitting
+     * Validate, enforce the row limit, and build the export - auto-splitting
      * oversized query exports across multiple sheets when the format requires.
      *
      * Used for single-sheet exports, where the workbook format is known and
@@ -644,8 +644,8 @@ final class SheetBuilder
     /**
      * Throw if the resolved row count exceeds the configured maximum.
      *
-     * Only formats with a per-sheet row limit (xlsx/ods/pdf) are guarded —
-     * CSV/TSV/HTML stream unbounded. Auto-split is the sanctioned way to
+     * Only formats with a per-sheet row limit (xlsx/ods/pdf) are guarded -
+     * CSV/TSV/HTML stream without this limit. Auto-split is the way to
      * exceed the limit, so this is never reached when splitting occurs.
      *
      * @throws FileExportException

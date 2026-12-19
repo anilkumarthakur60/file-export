@@ -1,8 +1,8 @@
 # Styling
 
-Every XLSX/ODS export is styled out of the box — bold white-on-blue header, frozen header row,
-auto-filter dropdowns, and wrapped text. You can override the defaults per export, style the
-worksheet directly, or set workbook-wide defaults.
+By default, XLSX and ODS exports have a bold, white-on-blue header, a frozen header row, auto-filter
+dropdowns, and wrapped text. You can override these settings per export, style the worksheet
+directly, or set workbook-wide defaults.
 
 ## Default styling
 
@@ -19,7 +19,7 @@ Defaults come from the `styling` config section:
 | `auto_filter` | `true` | Filter dropdowns on the header |
 | `serial_number_header` | `S.N.` | Serial-column label |
 
-Colors are ARGB/RGB hex — a 6-digit value is auto-prefixed with opaque `FF`. An empty string
+Colors are ARGB/RGB hex - a 6-digit value is auto-prefixed with opaque `FF`. An empty string
 disables a color.
 
 ## Override styling per export
@@ -51,7 +51,7 @@ All `StyleConfig` properties are optional and fall back to the config defaults.
 
 ## Style the worksheet directly
 
-`styleUsing()` hands you the raw PhpSpreadsheet `Worksheet` after the data is written — style any
+`styleUsing()` hands you the raw PhpSpreadsheet `Worksheet` after the data is written - style any
 range with the full PhpSpreadsheet API:
 
 ```php
@@ -67,12 +67,12 @@ $exporter
     ->store();
 ```
 
-This is the escape hatch for anything the fluent API doesn't cover — borders, conditional formatting,
+This is the escape hatch for anything the fluent API doesn't cover - borders, conditional formatting,
 merged cells, per-cell colors, freezing arbitrary panes, and so on.
 
 ## Workbook-wide default style
 
-`defaultStyleUsing()` applies to every cell via the workbook's default style — for example a global
+`defaultStyleUsing()` applies to every cell via the workbook's default style - for example a global
 font:
 
 ```php

@@ -1,10 +1,10 @@
 # Models & Persistence
 
-Map rows to Eloquent models and control how they are written — one by one, in batches, upserted, or
+Map rows to Eloquent models and control how they are written - one by one, in batches, upserted, or
 insert-or-ignored. All of this is driven by contracts on your importable; the internal `ModelImporter`
 resolves the right write strategy.
 
-## Map rows to models — `MapsToModel`
+## Map rows to models - `MapsToModel`
 
 ```php
 public function model(array $row): Model|array|null;
@@ -38,14 +38,14 @@ class UserImport implements MapsToModel, UsesHeadingRow
 By default (no other persistence contract), each mapped model is saved individually with
 `Model::save()`.
 
-## Batch inserts — `BatchesInserts`
+## Batch inserts - `BatchesInserts`
 
 ```php
 public function batchSize(): int;
 ```
 
 Buffers mapped models and writes them in bulk `insert`s of `batchSize()`, grouped per model class.
-This turns thousands of per-row `save()` calls into a handful of bulk inserts — the single biggest
+This turns thousands of per-row `save()` calls into a handful of bulk inserts - the single biggest
 speedup for large imports:
 
 ```php
@@ -67,7 +67,7 @@ the mapped attributes if you need them, or use per-row saves (omit `BatchesInser
 model events.
 :::
 
-## Upserts — `Upserts` (+ `SpecifiesUpsertColumns`)
+## Upserts - `Upserts` (+ `SpecifiesUpsertColumns`)
 
 ```php
 public function uniqueBy(): string|array;         // Upserts
@@ -93,7 +93,7 @@ class UserImport implements MapsToModel, UsesHeadingRow, Upserts, SpecifiesUpser
 
 Combine with `BatchesInserts` to upsert in batches.
 
-## Insert-or-ignore duplicates — `SkipsDuplicates` *(marker)*
+## Insert-or-ignore duplicates - `SkipsDuplicates` *(marker)*
 
 Persist with "insert or ignore" so rows with duplicate keys are silently skipped rather than raising a
 unique-constraint error:
@@ -111,7 +111,7 @@ class UserImport implements MapsToModel, UsesHeadingRow, SkipsDuplicates
 
 If both `Upserts` and `SkipsDuplicates` are present, **`Upserts` takes precedence**.
 
-## Continue past errors — `SkipsOnError`
+## Continue past errors - `SkipsOnError`
 
 ```php
 public function onError(\Throwable $e): void;

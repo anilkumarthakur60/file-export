@@ -3,7 +3,7 @@
 The exporter uses Laravel's `Conditionable` and `Macroable` traits, so you can branch the chain
 without breaking it and add your own reusable shortcuts.
 
-## Conditionals — `when()` / `unless()`
+## Conditionals - `when()` / `unless()`
 
 Apply configuration only when a condition holds, keeping the fluent chain intact:
 
@@ -33,7 +33,7 @@ Both accept an optional default callback that runs when the condition is false:
 )
 ```
 
-## Macros — reusable shortcuts
+## Macros - reusable shortcuts
 
 Register a macro (typically in a service provider's `boot()`) to package a common chain under one
 name:
@@ -59,7 +59,7 @@ $exporter->fromQuery(User::query())
     ->store();
 ```
 
-Inside a macro, `$this` is the exporter instance — chain any of its methods and return `$this` to keep
+Inside a macro, `$this` is the exporter instance - chain any of its methods and return `$this` to keep
 the fluent contract.
 
 ::: tip

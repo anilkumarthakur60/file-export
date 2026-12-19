@@ -43,7 +43,7 @@ $exporter->fromQuery(Sale::query())
     ->store();
 ```
 
-`withCharts(array $charts)` accepts an array of `Chart` objects — attach as many as you need.
+`withCharts(array $charts)` accepts an array of `Chart` objects - attach as many as you need.
 
 ## Images & drawings
 

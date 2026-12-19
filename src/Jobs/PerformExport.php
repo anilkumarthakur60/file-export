@@ -25,7 +25,7 @@ use Laravel\SerializableClosure\SerializableClosure;
  * Renders an export and writes it to disk on the queue, then runs the
  * completion actions (event / notification / callback / email) inline.
  *
- * One job does the whole job — there is no chained follow-up. All constructor
+ * One job does the whole job - there is no chained follow-up. All constructor
  * data is queue-serializable: the document's sheets wrap their closures, and
  * the completion callback is wrapped in a SerializableClosure.
  */

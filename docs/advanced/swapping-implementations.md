@@ -4,7 +4,7 @@ The package is built on contracts and constructor injection (Dependency Inversio
 any moving part by binding your own implementation in a service provider. Nothing is `new`ed
 internally that can't be swapped.
 
-## Filename strategy — `FilenameGenerator`
+## Filename strategy - `FilenameGenerator`
 
 Control how stored filenames are built. The default is `TimestampedFilenameGenerator`
 (`{prefix}-{random}_{timestamp}.{ext}`).
@@ -18,7 +18,7 @@ interface FilenameGenerator
 }
 ```
 
-Bind your own — for example, hashed names:
+Bind your own - for example, hashed names:
 
 ```php
 use Anil\FileExport\Contracts\FilenameGenerator;
@@ -38,7 +38,7 @@ class HashedFilenameGenerator implements FilenameGenerator
 $this->app->bind(FilenameGenerator::class, HashedFilenameGenerator::class);
 ```
 
-## URL strategy — `UrlResolver`
+## URL strategy - `UrlResolver`
 
 Control how download URLs are resolved. The default is `TemporaryUrlResolver` (tries a signed
 temporary URL, falls back to a public URL for local disks).
@@ -52,7 +52,7 @@ interface UrlResolver
 }
 ```
 
-Bind your own — for example, a CloudFront domain:
+Bind your own - for example, a CloudFront domain:
 
 ```php
 use Anil\FileExport\Contracts\UrlResolver;
@@ -68,7 +68,7 @@ class CloudfrontUrlResolver implements UrlResolver
 $this->app->bind(UrlResolver::class, CloudfrontUrlResolver::class);
 ```
 
-## Rendering engine — `ExportEngine`
+## Rendering engine - `ExportEngine`
 
 The entire rendering backend is behind one contract (default: `SpreadsheetEngine`). Swap it to render
 with a different library, mock it in tests, or add instrumentation. See
@@ -110,4 +110,4 @@ For reference, `FileExportServiceProvider` registers:
 | `DataTransferObjects\ExportConfig` | singleton from config |
 
 `FileExporter`, `FileImporter`, and `ExportCompletionHandler` are self-bound and fully injectable.
-Override any binding in your own provider — yours wins.
+Override any binding in your own provider - yours wins.

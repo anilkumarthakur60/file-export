@@ -1,21 +1,19 @@
 # vs. Laravel Excel
 
-This package is a full replacement for `maatwebsite/excel` (Laravel Excel). Both sit on top of
-`phpoffice/phpspreadsheet` — the difference is what sits between your code and that engine.
+Laravel Excel and Laravel File Export both use `phpoffice/phpspreadsheet`, but expose different APIs.
 
 ```
 Laravel Excel:   Your code → Laravel-Excel wrapper → PhpSpreadsheet → file
 This package:    Your code → FileExport engine     → PhpSpreadsheet → file
 ```
 
-Laravel Excel adds a wrapper layer; this package talks to PhpSpreadsheet directly, so the dependency
-tree is leaner *and* it ships features the wrapper doesn't.
+Laravel Excel provides its own abstraction around PhpSpreadsheet. Laravel File Export has a separate
+export engine and a writer for CSV and TSV.
 
 ## API style
 
-The biggest difference is ergonomics. Laravel Excel is **interface-driven** — you create an export
-class and declare capabilities by implementing marker interfaces. This package is a **fluent
-builder** — you chain methods on one object, and your IDE autocompletes every option.
+The main difference is how you configure an export. Laravel Excel uses export classes and marker
+interfaces. Laravel File Export uses a chainable builder:
 
 ::: code-group
 
@@ -92,39 +90,31 @@ The import side keeps the interface style where it fits best:
 | `WithCalculatedFormulas` | `EvaluatesFormulas` |
 | `WithMapping` | `MapsCells` |
 | `PreparesForValidation` | `PreparesForValidation` |
-| — | `SkipsDuplicates` (extra) |
+| - | `SkipsDuplicates` (extra) |
 
-## What this package adds
+## Features in Laravel File Export
 
-- **Unbounded CSV streaming** via its own O(1)-memory writer.
-- **Automatic multi-sheet splitting** past the 1,048,576-row limit, with continuous serial numbers.
-- **Built-in email delivery** — attach-or-link, with a publishable responsive template.
-- **First-class completion hooks** — event, notification, callback, email — identical on sync and
-  queued paths.
-- **Leaner dependency tree** — one fewer third-party wrapper.
+- CSV and TSV output use the package's row-by-row writer.
+- Large XLSX and ODS query exports can be split across sheets, with serial numbers continuing across sheets.
+- Export completion can trigger an event, notification, callback, or email for both synchronous and queued exports.
+- Email delivery attaches smaller files and sends a download link for larger ones.
 
 ## Feature advantages, side by side
 
 | Dimension | This package | Laravel Excel |
 | --- | --- | --- |
 | API style | Fluent builder | Marker interfaces |
-| IDE discoverability | Full autocomplete | Know the interface names |
-| Boilerplate (simple export) | One-liner, no class | Dedicated export class |
-| Unbounded CSV streaming | ✅ own writer | Heavier, PhpSpreadsheet-bound |
-| Auto-split past 1M rows | ✅ built in | Manual |
-| Built-in email delivery | ✅ | Roll your own |
-| Completion hooks | ✅ event/notify/callback/email | Events via `WithEvents` |
-| Dependency weight | Thin engine | Wrapper layer |
-| Documentation & community | Growing | Extensive, mature |
-| Ecosystem / longevity | Newer | Battle-tested |
+| IDE support | Builder methods are available to autocomplete | Implement interfaces on an export class |
+| Simple export | Can be configured inline | Uses an export class |
+| CSV and TSV writing | Package writer streams rows | Uses PhpSpreadsheet |
+| Multi-sheet splitting | Available for large query exports | Configure it in your export |
+| Email delivery | Included | Usually handled by the application |
+| Completion hooks | Event, notification, callback, or email | Events via `WithEvents` |
+| Documentation and community | Newer package | Larger, longer-running ecosystem |
 
-## Honest take
+## Choosing between them
 
-- **API design & authoring ergonomics** favor this package — a fluent builder with autocomplete and
-  no boilerplate for the common case, plus scale features (streaming, auto-split, email) built in.
-- **Ecosystem, documentation, and longevity** favor Laravel Excel today — a decade of community
-  answers and corporate maintenance.
-
-For your own projects and anything you'll maintain, the fluent API's daily comfort and the extra
-scale features make this package the better tool. Laravel Excel remains the safer pick when you need
-the widest community support behind you.
+Laravel File Export may fit if you want to configure exports inline, stream CSV or TSV, split large
+query exports across sheets, or use its built-in email and completion hooks. Laravel Excel has a
+larger community and more existing documentation, and may be the easier choice if your application
+already uses it or depends on its ecosystem.

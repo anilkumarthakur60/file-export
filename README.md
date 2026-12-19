@@ -1,15 +1,13 @@
 # Laravel File Export
 
-A powerful, fluent file **export and import** package for Laravel, built directly on [PhpSpreadsheet](https://phpspreadsheet.readthedocs.io/) with its own in-house engine — no third-party Laravel-Excel wrapper.
+Laravel package for exporting and importing files. It uses [PhpSpreadsheet](https://phpspreadsheet.readthedocs.io/) for spreadsheet formats and includes its own CSV and TSV writer.
 
-Export anything from a 10-row collection to a **10M+ row database table** — to XLSX, CSV, TSV,
-ODS, HTML, or PDF — and deliver it however you need: download it, store it on any disk, queue it
-in the background, email it, or grab the raw bytes.
+Export data to XLSX, CSV, TSV, ODS, HTML, or PDF. You can download the result, save it to a
+Laravel disk, queue the export, email the file, or work with the raw output. Imports can read
+spreadsheet rows into arrays, collections, or models.
 
-- **SOLID architecture** — every dependency is constructor-injected and swappable.
-- **PHPStan level max** — 0 errors.
-- **Pest test suite** — fully covered, runs in parallel.
-- **Scales** — chunked query reads, auto-splitting across sheets past the 1,048,576-row limit, and CSV streaming for unlimited rows.
+- Query exports read in chunks. Large XLSX and ODS exports can be split across sheets; CSV and TSV are written row by row.
+- Run the tests with Pest using `composer test`.
 
 ---
 
@@ -81,7 +79,7 @@ composer require mpdf/mpdf
 
 ### 1. Controller Trait
 
-The simplest way — add `CanExport` to a controller:
+To export from a controller, add `CanExport`:
 
 ```php
 use Anil\FileExport\Traits\CanExport;
@@ -152,7 +150,7 @@ $exporter->fromQuery(User::query())
     ->withMapping(fn (User $u) => [$u->name, $u->email]);
 ```
 
-> **Queueing a query export?** Pass a *factory closure* instead of a live builder — a live
+> **Queueing a query export?** Pass a *factory closure* instead of a live builder - a live
 > Eloquent builder holds a database connection that can't be serialized onto a queue. The
 > closure is rebuilt fresh inside the job:
 >
@@ -239,10 +237,10 @@ $binary = $exporter->fromQuery(User::query())
 use Anil\FileExport\Enums\ExportFormat;
 
 ->format(ExportFormat::XLSX)   // Excel (default)
-->format(ExportFormat::CSV)    // CSV          — no row limit, best for huge exports
-->format(ExportFormat::TSV)    // Tab-separated — no row limit
+->format(ExportFormat::CSV)    // CSV          - no row limit, best for huge exports
+->format(ExportFormat::TSV)    // Tab-separated - no row limit
 ->format(ExportFormat::ODS)    // OpenDocument
-->format(ExportFormat::HTML)   // HTML table   — no row limit
+->format(ExportFormat::HTML)   // HTML table   - no row limit
 ->format(ExportFormat::PDF)    // PDF (requires mpdf/mpdf)
 ```
 
@@ -409,14 +407,14 @@ $importer->from('users.xlsx')->queue(new UserImport);   // background import
 | Map to models | `MapsToModel` | `model(array)` |
 | Heading row | `UsesHeadingRow` | `headingRow()` |
 | Start / limit / columns | `StartsAtRow` / `LimitsRows` / `LimitsColumns` | `startRow()` / `limit()` / `endColumn()` |
-| Skip empty rows | `SkipsEmptyRows` | — |
+| Skip empty rows | `SkipsEmptyRows` | - |
 | Mapped cells | `MapsCells` | `cellMap()` |
 | Validation | `ValidatesRows` (+ `PreparesForValidation`) | `rules()` / `prepareForValidation()` |
 | Skip failures / errors | `SkipsOnFailure` / `SkipsOnError` | `onFailure()` / `onError()` |
 | Batch / upsert / dedupe | `BatchesInserts` / `Upserts` (+ `SpecifiesUpsertColumns`) / `SkipsDuplicates` | `batchSize()` / `uniqueBy()` / `upsertColumns()` |
 | Multiple sheets | `ImportsMultipleSheets` | `sheets()` |
 | Chunked (queued) | `ReadsChunked` | `chunkSize()` |
-| Formulas / formatting | `EvaluatesFormulas` / `FormatsCellData` | — |
+| Formulas / formatting | `EvaluatesFormulas` / `FormatsCellData` | - |
 
 Import events: `ReadingImport`, `SheetRead`, `ImportRead`, `ImportFailed`.
 
@@ -426,7 +424,7 @@ Import events: `ReadingImport`, `SheetRead`, `ImportRead`, `ImportFailed`.
 
 XLSX and ODS are capped at **1,048,576 rows per sheet**. When a single-sheet query export exceeds
 the configured threshold, the package transparently **auto-splits** it across multiple sheets
-(`Sheet1`, `Sheet2`, …) in one workbook — with serial numbers continuing across sheets:
+(`Sheet1`, `Sheet2`, …) in one workbook, with serial numbers continuing across sheets:
 
 ```php
 $exporter->fromQuery(fn () => Order::query())
@@ -439,7 +437,7 @@ $exporter->fromQuery(fn () => Order::query())
 Auto-split is enabled by default (configurable). For very large sheets it automatically skips the
 expensive auto-column-sizing and full-range styling, which are impractical at that scale.
 
-**For truly huge exports (10M+ rows), prefer CSV** — it streams in a single pass with no row limit
+**For truly huge exports (10M+ rows), prefer CSV** - it streams in a single pass with no row limit
 and no splitting:
 
 ```php
@@ -453,7 +451,7 @@ $exporter->fromQuery(fn () => Order::query())
 ### Row guard (`max_rows`)
 
 `max_rows` caps a single physical sheet/file for spreadsheet formats and throws a
-`FileExportException` if exceeded — auto-split is the sanctioned way to go beyond it. Set it to
+`FileExportException` if exceeded. Enable auto-splitting to continue across sheets, or set it to
 `null` for unlimited CSV dumps.
 
 ---
@@ -470,7 +468,7 @@ $exporter->fromQuery(fn () => User::query())
     ->withHeaders(['Name', 'Email'])
     ->withMapping(fn ($u) => [$u->name, $u->email])
 
-    // 1. Email the file (auto: attach if small, link if large — see mail config)
+    // 1. Email the file (auto: attach if small, link if large - see mail config)
     ->notifyMail('boss@example.com')              // or ['a@x.com', 'b@x.com']
 
     // 2. Send a Laravel Notification to a notifiable
@@ -497,7 +495,7 @@ Event::listen(ExportCompleted::class, function (ExportCompleted $e) {
 
 Emailed files are **attached** when at or below `mail.attach_threshold` bytes (10 MB by default),
 otherwise a **download link** is sent instead (signed for cloud disks). The email body is a
-responsive, dark-mode-aware HTML template with a bulletproof download button — customize it by
+responsive HTML template with a download button. Customize it by
 publishing the view:
 
 ```bash
@@ -505,7 +503,7 @@ php artisan vendor:publish --tag=file-export-views
 # edit resources/views/vendor/file-export/emails/export-ready.blade.php
 ```
 
-> When queueing, the completion callback must be serializable — its captured variables too
+> When queueing, the completion callback must be serializable - its captured variables too
 > (a closure that captures a PDO connection or open resource cannot be queued).
 
 ---
@@ -580,7 +578,7 @@ $exporter->fromQuery(User::query())
 
 ## Swapping Implementations
 
-The filename and URL strategies are contracts — bind your own in a service provider
+The filename and URL strategies are contracts - bind your own in a service provider
 (Dependency Inversion):
 
 ```php
@@ -627,7 +625,7 @@ $exporter->fromQuery(User::query())->withHeaders([...])->withMapping(...)->asRep
 
 ## Runtime Overrides
 
-Everything in `config/file-export.php` is a *default* — every value can be overridden from
+Everything in `config/file-export.php` is a *default* - every value can be overridden from
 code, per export, without touching the config file. This is the idiomatic way to vary behavior
 at runtime (per user, per request, per report type):
 
@@ -673,7 +671,7 @@ $exporter->fromQuery(User::query())
 | `mailAttachThreshold(int)` | `mail.attach_threshold` |
 
 > Need new **defaults** for every export in a request (not per-export)? Rebind the
-> `ExportConfig` singleton in a service provider — it's the single source of truth that all
+> `ExportConfig` singleton in a service provider - it's the single source of truth that all
 > exporters resolve from.
 
 ---
@@ -857,7 +855,7 @@ it('exports users', function () {
 });
 ```
 
-Queued exports dispatch a `PerformExport` job — assert with `Queue::fake()`:
+Queued exports dispatch a `PerformExport` job - assert with `Queue::fake()`:
 
 ```php
 use Anil\FileExport\Jobs\PerformExport;
@@ -888,7 +886,7 @@ $exporter = new FileExporter($config, $filenameGenerator, $urlResolver, $engine,
 composer analyse
 ```
 
-PHPStan level max with Larastan — 0 errors.
+Static analysis is configured with Larastan and PHPStan. Run it with `composer analyse`.
 
 ---
 

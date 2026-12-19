@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 /**
  * Renders an ExportDocument to a given format and delivers it.
  *
- * The package's own replacement for the third-party spreadsheet facade —
+ * The package's own replacement for the third-party spreadsheet facade -
  * bind your own implementation to plug in a different rendering backend.
  */
 interface ExportEngine

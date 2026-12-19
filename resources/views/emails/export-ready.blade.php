@@ -54,7 +54,7 @@
     {{-- Hidden preheader (preview text in the inbox) --}}
     <div style="display: none; max-height: 0; overflow: hidden; mso-hide: all; font-size: 1px; line-height: 1px; color: #f3f4f6;">
         @if ($hasLink)
-            {{ $filename }} is ready — download it from {{ $appName }}.
+            {{ $filename }} is ready - download it from {{ $appName }}.
         @else
             {{ $filename }} is ready and attached to this email.
         @endif
@@ -100,7 +100,7 @@
                             </table>
 
                             @if ($hasLink)
-                                {{-- Bulletproof CTA button --}}
+                                {{-- Outlook-compatible download button --}}
                                 <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 0 24px;" class="sm-w-full">
                                     <tr>
                                         <td align="center" bgcolor="#4472C4" style="border-radius: 8px;">

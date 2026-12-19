@@ -1,7 +1,7 @@
-# Importing — Getting Started
+# Importing - Getting Started
 
-Read spreadsheets with the `FileImporter`. Like the exporter, it has three entry points — inject the
-service, use the `FileImport` facade, or the `CanImport` controller trait — plus a rich,
+Read spreadsheets with the `FileImporter`. Like the exporter, it has three entry points - inject the
+service, use the `FileImport` facade, or the `CanImport` controller trait - plus a rich,
 interface-driven layer for mapping rows to models, validating, batching, and upserting.
 
 ## Entry points
@@ -29,7 +29,7 @@ $rows = FileImport::from('users.xlsx', 's3')->toCollection();
 // Collection of row Collections
 ```
 
-- `from(string $file, ?string $disk = null)` — set the source. Pass an absolute local path with no
+- `from(string $file, ?string $disk = null)` - set the source. Pass an absolute local path with no
   disk, or a path relative to the given (or default) disk. Remote-disk files (S3, etc.) are copied to
   a temp file automatically and cleaned up afterward.
 - `toArray()` → `array<int, array<int, array<int|string, mixed>>>` (sheets → rows → cells).
@@ -56,7 +56,7 @@ access.
 
 ## Driving an importable
 
-For anything beyond a raw read — mapping to models, validating, batching — define an **importable**:
+For anything beyond a raw read - mapping to models, validating, batching - define an **importable**:
 a plain class implementing one or more [import contracts](/import/contracts). The reader inspects
 which contracts the class implements and behaves accordingly.
 
@@ -85,7 +85,7 @@ FileImport::from('users.xlsx')->import(new UserImport);
 ```
 
 With `UsesHeadingRow`, each row arrives as an associative array keyed by the **slugged** heading
-labels — `"First Name"` becomes `first_name`.
+labels - `"First Name"` becomes `first_name`.
 
 ## Reading headings
 
@@ -107,11 +107,11 @@ FileImport::from('users.xlsx')->import(new UserImport);   // synchronous
 FileImport::from('users.xlsx')->queue(new UserImport);    // background job(s)
 ```
 
-Queued imports dispatch an `ImportFile` job — or, if the importable implements `ReadsChunked`, one
+Queued imports dispatch an `ImportFile` job - or, if the importable implements `ReadsChunked`, one
 `ReadImportChunk` job per row window. See [Large & Queued Imports](/import/large-imports).
 
 ## Next
 
-- [Import Contracts](/import/contracts) — the full catalog of capabilities.
-- [Models & Persistence](/import/models-and-persistence) — insert, batch, upsert, dedupe.
-- [Validation](/import/validation) — rules, preparation, failure handling.
+- [Import Contracts](/import/contracts) - the full catalog of capabilities.
+- [Models & Persistence](/import/models-and-persistence) - insert, batch, upsert, dedupe.
+- [Validation](/import/validation) - rules, preparation, failure handling.

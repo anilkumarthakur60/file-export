@@ -11,7 +11,7 @@ use Anil\FileExport\Enums\ExportFormat;
  *
  * Resolved once from the config file and registered as a singleton
  * in the service container. All services receive this via constructor
- * injection — no scattered config() calls.
+ * injection - no scattered config() calls.
  */
 final readonly class ExportConfig
 {
