@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
+  base: '/file-export/',
   title: 'Laravel File Export',
   description:
     'A powerful, fluent file export & import package for Laravel — XLSX, CSV, TSV, ODS, HTML, PDF. Built directly on PhpSpreadsheet with its own in-house engine.',
