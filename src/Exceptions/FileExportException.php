@@ -80,7 +80,7 @@ final class FileExportException extends RuntimeException
     {
         return new self(
             'Queued query exports require a serializable query. A live Eloquent '.
-            'builder holds a database connection that cannot be queued — pass a '.
+            'builder holds a database connection that cannot be queued - pass a '.
             'factory closure instead, e.g. ->fromQuery(fn () => User::query()).'
         );
     }

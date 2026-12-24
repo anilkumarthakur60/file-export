@@ -36,7 +36,7 @@ final class LocalFile
                 return [$local, false];
             }
         } catch (\Throwable) {
-            // No local path (e.g. S3) — copy to a temp file below.
+            // No local path (e.g. S3) - copy to a temp file below.
         }
 
         $extension = pathinfo($file, PATHINFO_EXTENSION) ?: 'tmp';

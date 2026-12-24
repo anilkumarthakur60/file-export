@@ -1,6 +1,6 @@
 # FileImporter API
 
-`Anil\FileExport\Services\FileImporter` — the fluent import API. `final`, uses `Conditionable` and
+`Anil\FileExport\Services\FileImporter` - the fluent import API. `final`, uses `Conditionable` and
 `Macroable`. Available via dependency injection, the `FileImport` facade, or the `CanImport` trait.
 
 ## Methods
@@ -17,7 +17,7 @@ Inherited traits add `when()`, `unless()`, and `FileImporter::macro()`.
 
 ## `FileImport` facade
 
-`Anil\FileExport\Facades\FileImport` — `@mixin FileImporter`. All `FileImporter` methods are callable
+`Anil\FileExport\Facades\FileImport` - `@mixin FileImporter`. All `FileImporter` methods are callable
 statically:
 
 ```php
@@ -28,7 +28,7 @@ FileImport::from('big.xlsx')->queue(new UserImport);
 
 ## `CanImport` trait helpers
 
-`Anil\FileExport\Traits\CanImport` — for controllers. All `protected`.
+`Anil\FileExport\Traits\CanImport` - for controllers. All `protected`.
 
 | Method | Returns | Description |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ FileImport::from('big.xlsx')->queue(new UserImport);
 
 ## Read-result shapes
 
-**`toArray()`** — one entry per sheet, each a list of rows, each row a list (or heading-keyed map) of
+**`toArray()`** - one entry per sheet, each a list of rows, each row a list (or heading-keyed map) of
 cells:
 
 ```php
@@ -54,15 +54,15 @@ cells:
 ]
 ```
 
-**`toCollection()`** — the same, as nested `Illuminate\Support\Collection` instances.
+**`toCollection()`** - the same, as nested `Illuminate\Support\Collection` instances.
 
 ## Remote files
 
 `from()` accepts a disk. Files on non-local disks (S3, GCS) are streamed to a temporary local file for
-reading and cleaned up afterward — transparently.
+reading and cleaned up afterward - transparently.
 
 ## Related
 
-- [Import Contracts](/reference/import-contracts) — the full interface catalog.
-- [Getting Started](/import/getting-started) — usage walkthrough.
-- [Jobs](/reference/jobs) — `ImportFile`, `ReadImportChunk`.
+- [Import Contracts](/reference/import-contracts) - the full interface catalog.
+- [Getting Started](/import/getting-started) - usage walkthrough.
+- [Jobs](/reference/jobs) - `ImportFile`, `ReadImportChunk`.

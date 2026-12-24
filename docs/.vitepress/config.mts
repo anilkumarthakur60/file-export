@@ -4,7 +4,7 @@ export default defineConfig({
   base: '/file-export/',
   title: 'Laravel File Export',
   description:
-    'A powerful, fluent file export & import package for Laravel — XLSX, CSV, TSV, ODS, HTML, PDF. Built directly on PhpSpreadsheet with its own in-house engine.',
+    'A Laravel package for exporting and importing XLSX, CSV, TSV, ODS, HTML, and PDF files.',
   lang: 'en-US',
   lastUpdated: true,
   cleanUrls: true,
@@ -18,7 +18,7 @@ export default defineConfig({
       {
         name: 'og:description',
         content:
-          'Fluent file export & import for Laravel. Scales from 10 rows to 10M+.',
+          'Export and import XLSX, CSV, TSV, ODS, HTML, and PDF files in Laravel.',
       },
     ],
   ],

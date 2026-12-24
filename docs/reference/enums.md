@@ -2,7 +2,7 @@
 
 ## ExportFormat
 
-`Anil\FileExport\Enums\ExportFormat: string` — the supported export formats.
+`Anil\FileExport\Enums\ExportFormat: string` - the supported export formats.
 
 ### Cases
 

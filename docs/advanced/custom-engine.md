@@ -2,7 +2,7 @@
 
 The rendering backend is abstracted behind the `ExportEngine` contract. The default implementation,
 `SpreadsheetEngine`, renders through PhpSpreadsheet (and the package's own streaming CSV writer). You
-can replace it wholesale — to use a different rendering library, add caching/metrics, or stub it out
+can replace it wholesale - to use a different rendering library, add caching/metrics, or stub it out
 in tests.
 
 ## The contract
@@ -25,7 +25,7 @@ interface ExportEngine
 ```
 
 The three methods correspond to the three [output modes](/export/output-modes). Each receives an
-`ExportDocument` — the fully-built, engine-agnostic representation of the export.
+`ExportDocument` - the fully-built, engine-agnostic representation of the export.
 
 ## What an `ExportDocument` gives you
 
@@ -92,4 +92,4 @@ $this->app->bind(ExportEngine::class, MyEngine::class);
 
 - Rendering with a different library (e.g. a native streaming XLSX writer).
 - Adding cross-cutting concerns: metrics, tracing, per-tenant temp storage.
-- Test doubles — though for tests you usually just mock the interface (see [Testing](/advanced/testing)).
+- Test doubles - though for tests you usually just mock the interface (see [Testing](/advanced/testing)).

@@ -6,7 +6,7 @@ Publish the config file to customize defaults:
 php artisan vendor:publish --tag=file-export-config
 ```
 
-This writes `config/file-export.php`. **Every value here is a default** — each one can be overridden
+This writes `config/file-export.php`. **Every value here is a default** - each one can be overridden
 per export at runtime (see [Runtime Overrides](/export/runtime-overrides)). Under the hood the array
 is hydrated into an immutable `ExportConfig` singleton that every exporter resolves from.
 
@@ -162,7 +162,7 @@ disables a color. Override per export with `->withStyling(new StyleConfig(...))`
 
 ::: tip Changing defaults for a whole request
 Need new defaults for every export in a request (not per-export)? Rebind the `ExportConfig`
-singleton in a service provider — it is the single source of truth all exporters resolve from.
+singleton in a service provider - it is the single source of truth all exporters resolve from.
 :::
 
 For the machine-readable list of every key and its `ExportConfig` property, see the

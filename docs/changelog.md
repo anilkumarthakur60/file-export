@@ -5,9 +5,8 @@ All notable changes to `anil/file-export`. This project adheres to
 
 ## 2.0.0
 
-A major release focused on **scale** (small projects → 10M+ row databases), **delivery** (email,
-queued completion hooks), and **developer experience**. v2 does **not** maintain backward
-compatibility with v1.
+Version 2 adds an export engine, import support, queued processing, and email
+delivery. It is not backward compatible with version 1.
 
 ### Engine
 
@@ -16,13 +15,13 @@ compatibility with v1.
   contract, a `SpreadsheetEngine` renderer for xlsx/ods/html/pdf, and a `StreamingCsvWriter` that
   writes CSV/TSV row-by-row at O(1) memory for unbounded exports.
 - Queued exports dispatch a single `PerformExport` job that renders, stores, and runs the completion
-  actions inline — no third-party job chaining.
+  actions inline - no third-party job chaining.
 - PDF rendering auto-detects an installed driver (mpdf → dompdf → tcpdf) and throws a clear error if
   none is present.
 
 ### Added
 
-- **Full import engine** — `FileImporter` / `FileImport` facade / `CanImport` trait read xlsx/csv/ods
+- **Import support** - `FileImporter`, the `FileImport` facade, and the `CanImport` trait read xlsx/csv/ods
   into arrays, collections, per-row handlers, or Eloquent models. Contracts: `ReceivesArray`,
   `ReceivesCollection`, `HandlesEachRow`, `MapsToModel`, `UsesHeadingRow`, `StartsAtRow`,
   `LimitsRows`, `LimitsColumns`, `SkipsEmptyRows`, `MapsCells`, `ValidatesRows`
@@ -30,36 +29,35 @@ compatibility with v1.
   (+ `SpecifiesUpsertColumns`), `SkipsDuplicates`, `ImportsMultipleSheets`, `ReadsChunked`,
   `EvaluatesFormulas`, `FormatsCellData`. Queued (`queue()`) and chunked imports + import events
   (`ReadingImport` / `SheetRead` / `ImportRead` / `ImportFailed`).
-- **Advanced export sources** — `fromArray()`, `fromGenerator()`, `fromIterator()`, `fromView()`
+- **Additional export sources** - `fromArray()`, `fromGenerator()`, `fromIterator()`, `fromView()`
   (Blade → sheet), plus `styleUsing()`, `defaultStyleUsing()`, `background()`, `startCell()`,
   `strictNulls()`, `precalculateFormulas()`, `bindValuesUsing()`, `withCharts()`, `withImages()`, and
   export events (`WritingExport` / `WritingSheet` / `SheetWritten` / `ExportWritten`).
-- **Email delivery** — `->notifyMail($recipients)` sends the export, attaching the file when it is
+- **Email delivery** - `->notifyMail($recipients)` sends the export, attaching the file when it is
   at/below `mail.attach_threshold` bytes or emailing a (signed) download link otherwise. Ships a
   responsive, dark-mode-aware, publishable Blade template (`file-export-views` tag).
 - **Completion hooks** (sync `store()` *and* queued):
   - `ExportCompleted` event (always fired; `->withCompletionEvent(false)` to disable),
-  - `->notify($notifiable, $notification)` — Laravel Notifications,
-  - `->onCompletion(Closure)` — callback receiving the `ExportResult`,
+  - `->notify($notifiable, $notification)` - Laravel Notifications,
+  - `->onCompletion(Closure)` - callback receiving the `ExportResult`,
   - auto-email via `->notifyMail()`.
-- **Auto-split** — single-sheet xlsx/ods query exports exceeding the per-sheet row limit are
+- **Auto-split** - single-sheet xlsx/ods query exports exceeding the per-sheet row limit are
   transparently split across multiple sheets, with continuous serial numbering.
   `->autoSplit(bool, ?rowsPerSheet)` + `auto_split` config.
-- **Queued query exports** — pass a factory closure (`fn () => User::query()`) so the query is rebuilt
+- **Queued query exports** - pass a factory closure (`fn () => User::query()`) so the query is rebuilt
   inside the job; mapping callbacks are serialized automatically. `->onConnection()` / `->onQueue()` +
   `queue` config.
-- **CSV/TSV settings** — `->withCsvSettings(new CsvSettings(...))` (delimiter, enclosure, line ending,
+- **CSV/TSV settings** - `->withCsvSettings(new CsvSettings(...))` (delimiter, enclosure, line ending,
   UTF-8 BOM, …) + `csv` config section.
-- **`max_rows` enforcement** — now actually guards spreadsheet exports (previously parsed but unused);
+- **`max_rows` enforcement** - guards spreadsheet exports (previously parsed but unused);
   set to `null` for unlimited CSV dumps.
-- **Conditionable & Macroable** — `->when()` / `->unless()` and `FileExporter::macro()` for fluent,
+- **Conditionable & Macroable** - `->when()` / `->unless()` and `FileExporter::macro()` for fluent,
   extensible pipelines.
-- **Runtime overrides for every config value** — `path()`, `maxRows()`, `expireAfterDays()`,
+- **Runtime overrides for every config value** - `path()`, `maxRows()`, `expireAfterDays()`,
   `mailSubject()`, `mailAttachThreshold()` join the existing per-export setters so nothing is locked
   to the config file; config values are now purely defaults.
-- **Richer `ExportResult`** — now also exposes `format` and `mimeType`.
-- **Test suite** — comprehensive [Pest](https://pestphp.com/) suite (runs in parallel), in addition
-  to PHPStan level max.
+- **`ExportResult`** - exposes `format` and `mimeType`.
+- Tests use [Pest](https://pestphp.com/) and can run in parallel.
 
 ### Changed / Breaking
 
@@ -68,7 +66,7 @@ compatibility with v1.
   if given a live Eloquent builder (which can't be serialized onto a queue).
 - Large xlsx/ods query exports now **auto-split** (or throw when over `max_rows` with splitting
   disabled) instead of silently truncating at the row limit.
-- New config sections (`queue`, `auto_split`, `mail`, `csv`) — re-publish the config with
+- New config sections (`queue`, `auto_split`, `mail`, `csv`) - re-publish the config with
   `php artisan vendor:publish --tag=file-export-config`.
 
 ### Requirements

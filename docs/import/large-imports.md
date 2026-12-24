@@ -21,14 +21,14 @@ FileImport::from('users.xlsx', 's3')->queue(new UserImport);
 
 `queue()` throws `FileImportException::missingFile()` if no file was set.
 
-## Chunked reading — `ReadsChunked`
+## Chunked reading - `ReadsChunked`
 
 ```php
 public function chunkSize(): int;
 ```
 
 Reads the file in row windows of `chunkSize()`, each dispatched as a separate `ReadImportChunk` job.
-Only takes effect through `queue()` — a synchronous `import()` reads the whole sheet:
+Only takes effect through `queue()` - a synchronous `import()` reads the whole sheet:
 
 ```php
 use Anil\FileExport\Import\Contracts\MapsToModel;
@@ -57,13 +57,13 @@ row), so memory stays bounded regardless of file size.
 
 ::: tip Always pair with `UsesHeadingRow`
 Combine `ReadsChunked` with `UsesHeadingRow` so every chunk job re-reads the heading row and can key
-its rows correctly — otherwise only the first chunk would have headings.
+its rows correctly - otherwise only the first chunk would have headings.
 :::
 
 ## Remote files
 
 When the file lives on a non-local disk (S3, GCS), the worker streams it to a temporary local file
-before reading, then deletes the temp file afterward. This is automatic — just pass the disk:
+before reading, then deletes the temp file afterward. This is automatic - just pass the disk:
 
 ```php
 FileImport::from('imports/users.xlsx', 's3')->queue(new UserImport);

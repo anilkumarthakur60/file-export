@@ -1,7 +1,7 @@
 # Runtime Overrides
 
 Everything in `config/file-export.php` is a **default**. Every value can be overridden from code, per
-export, without touching the config file. This is the idiomatic way to vary behavior at runtime — per
+export, without touching the config file. This is the idiomatic way to vary behavior at runtime - per
 user, per request, per tenant, per report type.
 
 ```php
@@ -49,13 +49,13 @@ $exporter->fromQuery(User::query())
 
 ## `null` really means "unlimited"
 
-`maxRows(null)` explicitly clears the row guard for that export — the exporter tracks that the value
+`maxRows(null)` explicitly clears the row guard for that export - the exporter tracks that the value
 was deliberately overridden, so a `null` is honored rather than falling back to the config default.
 
 ## Changing defaults for a whole request
 
 Overrides are per-export. If you need new **defaults** for every export in a request (not per-export),
-rebind the `ExportConfig` singleton in a service provider — it is the single source of truth all
+rebind the `ExportConfig` singleton in a service provider - it is the single source of truth all
 exporters resolve from:
 
 ```php

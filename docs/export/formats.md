@@ -6,10 +6,10 @@ Six output formats, one API. Set the format with the `ExportFormat` enum:
 use Anil\FileExport\Enums\ExportFormat;
 
 ->format(ExportFormat::XLSX)   // Excel (default)
-->format(ExportFormat::CSV)    // CSV          — no row limit, best for huge exports
-->format(ExportFormat::TSV)    // Tab-separated — no row limit
+->format(ExportFormat::CSV)    // CSV          - no row limit, best for huge exports
+->format(ExportFormat::TSV)    // Tab-separated - no row limit
 ->format(ExportFormat::ODS)    // OpenDocument
-->format(ExportFormat::HTML)   // HTML table   — no row limit
+->format(ExportFormat::HTML)   // HTML table   - no row limit
 ->format(ExportFormat::PDF)    // PDF (requires a PDF driver)
 ```
 
@@ -25,14 +25,14 @@ use Anil\FileExport\Enums\ExportFormat;
 | `PDF` | `.pdf` | practical limit | PhpSpreadsheet + driver | `application/pdf` |
 
 ::: tip Two rendering paths
-CSV and TSV are written by the package's own **O(1)-memory streaming writer** — they never build an
+CSV and TSV are written by the package's own **O(1)-memory streaming writer** - they never build an
 in-memory workbook, so they scale to unbounded row counts. Every other format is rendered through a
 PhpSpreadsheet writer.
 :::
 
 ## XLSX
 
-The default. Fully styled — header formatting, frozen header, auto-filter, column formats/widths,
+The default. Fully styled - header formatting, frozen header, auto-filter, column formats/widths,
 charts, and images all apply. Capped at 1,048,576 rows per sheet; beyond that the package
 [auto-splits](/export/large-datasets) across sheets.
 
@@ -77,7 +77,7 @@ characters. A `;` delimiter is what Excel expects in many locales.
 
 ## ODS
 
-OpenDocument Spreadsheet — the LibreOffice/OpenOffice native format. Behaves like XLSX (styling,
+OpenDocument Spreadsheet - the LibreOffice/OpenOffice native format. Behaves like XLSX (styling,
 row limit, auto-split all apply).
 
 ## HTML

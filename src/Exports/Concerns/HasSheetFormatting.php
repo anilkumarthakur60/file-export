@@ -15,7 +15,7 @@ use PhpOffice\PhpSpreadsheet\Cell\IValueBinder;
  * Holds styling, column formats/widths, CSV settings, the sheet title, and
  * serial-number state, and exposes the ExportSheet getters that the engine
  * reads. The actual PhpSpreadsheet styling is applied by the engine's
- * SheetStyler — this trait carries configuration only.
+ * SheetStyler - this trait carries configuration only.
  */
 trait HasSheetFormatting
 {
@@ -92,7 +92,7 @@ trait HasSheetFormatting
     /**
      * Start serial numbering from a given offset.
      *
-     * Used by auto-split so numbering stays continuous across sheets — the
+     * Used by auto-split so numbering stays continuous across sheets - the
      * first row of sheet N continues where sheet N-1 left off.
      */
     public function withSerialStart(int $start): static

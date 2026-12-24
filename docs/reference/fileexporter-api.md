@@ -1,6 +1,6 @@
 # FileExporter API
 
-`Anil\FileExport\Services\FileExporter` — the main fluent export API. `final`, uses `Conditionable`
+`Anil\FileExport\Services\FileExporter` - the main fluent export API. `final`, uses `Conditionable`
 and `Macroable`. Available via dependency injection, the `FileExport` facade, or the `CanExport`
 trait. Every configuration method returns `self` for chaining; the four output methods are terminal.
 
@@ -100,7 +100,7 @@ trait. Every configuration method returns `self` for chaining; the four output m
 
 ## `CanExport` trait helpers
 
-`Anil\FileExport\Traits\CanExport` — for controllers. All `protected`.
+`Anil\FileExport\Traits\CanExport` - for controllers. All `protected`.
 
 | Method | Description |
 | --- | --- |
@@ -113,8 +113,8 @@ trait. Every configuration method returns `self` for chaining; the four output m
 
 | Method | Closure shape |
 | --- | --- |
-| `withMapping` | `fn (mixed $row): array` — cell values in header order. |
-| `fromQuery` (closure) | `fn (): EloquentBuilder\|Relation` — factory for queued exports. |
+| `withMapping` | `fn (mixed $row): array` - cell values in header order. |
+| `fromQuery` (closure) | `fn (): EloquentBuilder\|Relation` - factory for queued exports. |
 | `fromGenerator` | `fn (): iterable` |
 | `fromView` (closure) | `fn (): View` |
 | `styleUsing` | `fn (Worksheet $sheet): void` |

@@ -32,8 +32,8 @@ $exporter->fromQuery(User::query())
 
 ## Headers & mapping
 
-- **`withHeaders(array $headers)`** — the first-row column labels.
-- **`withMapping(Closure $callback)`** — maps each row to an array of cell values, one per header.
+- **`withHeaders(array $headers)`** - the first-row column labels.
+- **`withMapping(Closure $callback)`** - maps each row to an array of cell values, one per header.
 
 These two are required for every data-backed sheet (view sheets are exempt). Omitting them throws
 `FileExportException::missingHeaders()` / `missingMapping()`.
@@ -49,7 +49,7 @@ These two are required for every data-backed sheet (view sheets are exempt). Omi
 ```
 
 Serial numbering **continues across sheets** when an export
-[auto-splits](/export/large-datasets) — row 1,000,001 keeps counting on Sheet2.
+[auto-splits](/export/large-datasets) - row 1,000,001 keeps counting on Sheet2.
 
 ## Limiting rows
 
@@ -60,7 +60,7 @@ Serial numbering **continues across sheets** when an export
 ->withLimit(null)   // no limit
 ```
 
-This is distinct from `maxRows()`, which is a safety guard that *throws* when exceeded — see
+This is distinct from `maxRows()`, which is a safety guard that *throws* when exceeded - see
 [Large Datasets](/export/large-datasets#row-guard-max-rows).
 
 ## Chunk size
@@ -97,7 +97,7 @@ auto-sizing for those columns:
 ->withColumnWidths(['A' => 15, 'B' => 25, 'C' => 50.5])
 ```
 
-By default columns auto-size to their content (except on large/split sheets — see
+By default columns auto-size to their content (except on large/split sheets - see
 [Large Datasets](/export/large-datasets)).
 
 ## Start cell
@@ -134,7 +134,7 @@ PhpSpreadsheet's `fromArray` strict-null behavior):
 ## Custom value binder
 
 `bindValuesUsing(IValueBinder $binder)` swaps PhpSpreadsheet's value-to-cell-type inference for your
-own — for example to stop auto-converting strings that look like numbers:
+own - for example to stop auto-converting strings that look like numbers:
 
 ```php
 use PhpOffice\PhpSpreadsheet\Cell\StringValueBinder;

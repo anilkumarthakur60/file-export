@@ -26,7 +26,7 @@ $exporter->fromQuery(User::query())
 
 ::: warning Queueing a query export?
 A live Eloquent builder holds a database connection that **cannot** be serialized onto a queue. Pass
-a *factory closure* instead — it is rebuilt fresh inside the job:
+a *factory closure* instead - it is rebuilt fresh inside the job:
 
 ```php
 $exporter->fromQuery(fn () => User::query())   // for ->queue()
@@ -84,7 +84,7 @@ synchronous exports; for queued exports prefer `fromQuery()` with a closure or `
 
 ## From an iterator
 
-Any `Traversable` — a cursor, a lazy collection, a custom `Iterator`:
+Any `Traversable` - a cursor, a lazy collection, a custom `Iterator`:
 
 ```php
 $exporter->fromIterator($someIterator)
@@ -101,7 +101,7 @@ richly formatted documents (invoices, statements):
 $exporter->fromView(fn () => view('reports.invoice', ['order' => $order]));
 ```
 
-View sheets skip `withHeaders()`/`withMapping()` — the view supplies the content. See
+View sheets skip `withHeaders()`/`withMapping()` - the view supplies the content. See
 [Formats → HTML](/export/formats#html) for how the HTML is loaded into the worksheet.
 
 ## From a reusable Exportable class
@@ -132,7 +132,7 @@ The `$source` may be a query/relation (streamed) or a collection (in memory). Se
 
 ## Mapping rows
 
-`withMapping()` receives one row at a time — a model, an array, or whatever your source yields — and
+`withMapping()` receives one row at a time - a model, an array, or whatever your source yields - and
 must return an array of cell values, one per header, in order:
 
 ```php

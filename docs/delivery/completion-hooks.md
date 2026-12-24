@@ -1,6 +1,6 @@
 # Completion Hooks
 
-React to a finished export — on **both** the synchronous `store()` path and after a queued export's
+React to a finished export - on **both** the synchronous `store()` path and after a queued export's
 job completes. Four mechanisms, mix and match freely.
 
 ```php
@@ -26,7 +26,7 @@ $exporter->fromQuery(fn () => User::query())
 All four run through a single `ExportCompletionHandler`, so behavior is identical whether the export
 ran synchronously or on the queue.
 
-## 1. Email — `notifyMail()`
+## 1. Email - `notifyMail()`
 
 Email the finished file to one or more recipients:
 
@@ -40,7 +40,7 @@ Email the finished file to one or more recipients:
 The file is attached when at or below the threshold (10 MB by default), otherwise a download link is
 sent. See [Email Delivery](/delivery/email).
 
-## 2. Notification — `notify()`
+## 2. Notification - `notify()`
 
 Send any Laravel `Notification` to a notifiable when the export finishes:
 
@@ -53,7 +53,7 @@ use Illuminate\Notifications\Notification;
 `$notifiable` is typically an Eloquent model using the `Notifiable` trait. Build your notification's
 channels/content as usual; pass the `ExportResult` in via its constructor if you need the URL.
 
-## 3. Callback — `onCompletion()`
+## 3. Callback - `onCompletion()`
 
 Run an arbitrary callback receiving the `ExportResult`:
 
@@ -69,9 +69,9 @@ captures a PDO connection, an open file handle, or a request object cannot be qu
 scalars/IDs and re-resolve services inside the callback.
 :::
 
-## 4. Event — `ExportCompleted`
+## 4. Event - `ExportCompleted`
 
-The `ExportCompleted` event fires on every export by default. Listen for it anywhere — the most
+The `ExportCompleted` event fires on every export by default. Listen for it anywhere - the most
 decoupled option:
 
 ```php
@@ -106,6 +106,6 @@ Methods: `toResponse(int $status = 200): JsonResponse` and `toArray(): array`.
 
 ## When do hooks run?
 
-- **`store()`** — synchronously, right after the file is written, if there is completion "work" to do.
-- **`queue()`** — inside the `PerformExport` job, after the worker writes the file. There is no
+- **`store()`** - synchronously, right after the file is written, if there is completion "work" to do.
+- **`queue()`** - inside the `PerformExport` job, after the worker writes the file. There is no
   separate follow-up job; completion runs inline in the same job.

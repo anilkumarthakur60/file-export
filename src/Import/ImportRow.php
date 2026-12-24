@@ -24,7 +24,7 @@ final class ImportRow
     ) {}
 
     /**
-     * The row as an array — associative when headings are present.
+     * The row as an array - associative when headings are present.
      *
      * @return array<int|string, mixed>
      */

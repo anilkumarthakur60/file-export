@@ -141,7 +141,7 @@ class SpreadsheetReader
     }
 
     /**
-     * Total rows in the first worksheet (cheap — reads sheet info only).
+     * Total rows in the first worksheet (cheap - reads sheet info only).
      */
     public function rowCount(string $path): int
     {

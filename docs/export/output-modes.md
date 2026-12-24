@@ -57,21 +57,21 @@ $result = $exporter->fromQuery(fn () => User::query())   // note: factory closur
     ->queue();
 
 $result->filename;  // known immediately
-$result->url;       // null — the file may not exist yet
+$result->url;       // null - the file may not exist yet
 ```
 
 Mapping callbacks are serialized automatically. To be notified when a queued export finishes, use
 [Completion Hooks](/delivery/completion-hooks).
 
 ::: warning
-`queue()` requires a serializable source — pass a **factory closure** to `fromQuery()`, or use
+`queue()` requires a serializable source - pass a **factory closure** to `fromQuery()`, or use
 `fromArray()`/`fromCollection()`. A live query builder or generator throws
 `FileExportException::queueRequiresSerializableQuery()`.
 :::
 
 ## Raw binary content
 
-Returns the file bytes as a string without touching disk — ideal for email attachments, API
+Returns the file bytes as a string without touching disk - ideal for email attachments, API
 responses, or piping elsewhere:
 
 ```php
