@@ -1,11 +1,11 @@
 # Quick Start
 
-Every example works through any of the three entry points — controller trait, facade, or dependency
-injection. Pick whichever fits your code.
+The examples below use three entry points: a controller trait, a facade, and dependency injection.
+Choose the one that fits your application.
 
 ## 1. Controller trait
 
-The fastest path. Add `CanExport` to a controller and call `export()`:
+Add `CanExport` to a controller, then call `export()`:
 
 ```php
 use Anil\FileExport\Traits\CanExport;
@@ -45,7 +45,7 @@ return FileExport::fromQuery(User::query())
 
 ## 3. Dependency injection (recommended)
 
-Best for testability — the exporter and its every dependency are container-resolved:
+With dependency injection, Laravel resolves the exporter and its dependencies from the container:
 
 ```php
 use Anil\FileExport\Services\FileExporter;
@@ -72,10 +72,10 @@ class ReportController extends Controller
 
 Nearly every export is the same three steps:
 
-1. **Choose a source** — `fromQuery()`, `fromCollection()`, `fromArray()`, `fromIterator()`,
+1. **Choose a source** - `fromQuery()`, `fromCollection()`, `fromArray()`, `fromIterator()`,
    `fromGenerator()`, `fromView()`, or `fromExportable()`.
-2. **Describe the columns** — `withHeaders([...])` and `withMapping(fn ($row) => [...])`.
-3. **Deliver it** — `store()`, `download()`, `queue()`, or `raw()`.
+2. **Describe the columns** - `withHeaders([...])` and `withMapping(fn ($row) => [...])`.
+3. **Deliver it** - `store()`, `download()`, `queue()`, or `raw()`.
 
 ```php
 $exporter
@@ -101,7 +101,7 @@ See [Importing → Getting Started](/import/getting-started).
 
 ## Where to next?
 
-- [Data Sources](/export/data-sources) — every way to feed an export.
-- [Output Modes](/export/output-modes) — store, download, queue, raw.
-- [Formats](/export/formats) — XLSX, CSV, TSV, ODS, HTML, PDF.
-- [Large Datasets](/export/large-datasets) — millions of rows.
+- [Data Sources](/export/data-sources) - every way to feed an export.
+- [Output Modes](/export/output-modes) - store, download, queue, raw.
+- [Formats](/export/formats) - XLSX, CSV, TSV, ODS, HTML, PDF.
+- [Large Datasets](/export/large-datasets) - millions of rows.

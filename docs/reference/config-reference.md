@@ -33,14 +33,14 @@ hydrates into. See the [Configuration guide](/guide/configuration) for prose des
 | `filename.random_length` | `FILE_EXPORT_RANDOM_LENGTH` | `8` |
 | `properties.creator` | `FILE_EXPORT_CREATOR` | `''` |
 | `properties.company` | `FILE_EXPORT_COMPANY` | `''` |
-| `styling.header_bold` | — | `true` |
-| `styling.header_font_size` | — | `12` |
-| `styling.header_font_color` | — | `FFFFFF` |
-| `styling.header_background` | — | `4472C4` |
-| `styling.wrap_text` | — | `true` |
-| `styling.freeze_header` | — | `true` |
-| `styling.auto_filter` | — | `true` |
-| `styling.serial_number_header` | — | `S.N.` |
+| `styling.header_bold` | - | `true` |
+| `styling.header_font_size` | - | `12` |
+| `styling.header_font_color` | - | `FFFFFF` |
+| `styling.header_background` | - | `4472C4` |
+| `styling.wrap_text` | - | `true` |
+| `styling.freeze_header` | - | `true` |
+| `styling.auto_filter` | - | `true` |
+| `styling.serial_number_header` | - | `S.N.` |
 
 ## Config key → `ExportConfig` property
 
@@ -76,5 +76,5 @@ The array is hydrated into the immutable `ExportConfig` singleton via `ExportCon
 - **`default_format`.** Parsed via `ExportFormat::tryFrom()`, falling back to `XLSX` on an invalid
   value.
 - **Colors.** ARGB/RGB hex; 6-digit values are auto-prefixed with opaque `FF`. Empty string disables.
-- **Runtime overrides.** Every value can be overridden per export — see
+- **Runtime overrides.** Every value can be overridden per export - see
   [Runtime Overrides](/export/runtime-overrides).

@@ -44,7 +44,7 @@ Defaults to `mail.subject` (`"Your export is ready"`).
 
 ## The email template
 
-The body is a responsive, dark-mode-aware HTML template with a bulletproof (MSO/VML) download button.
+The email uses a responsive HTML template. Its download button includes MSO/VML markup for Outlook.
 It uses your app name (`config('app.name')`) for branding and an accent color matching the default
 header (`#4472C4`). When the file is attached, the body says so; when a link is used, it renders the
 download button.

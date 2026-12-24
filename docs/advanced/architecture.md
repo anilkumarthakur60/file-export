@@ -17,7 +17,7 @@ ExportDocument (sheets + properties + doc options)
    │  rendered by
    ▼
 ExportEngine ──► SpreadsheetEngine
-                   ├─ StreamingCsvWriter   (CSV / TSV — O(1) memory)
+                   ├─ StreamingCsvWriter   (CSV / TSV - O(1) memory)
                    └─ PhpSpreadsheet        (XLSX / ODS / HTML / PDF)
    │  delivered as
    ▼
@@ -103,17 +103,17 @@ config/file-export.php                            # Publishable configuration
 ## Design principles
 
 - **Dependency inversion everywhere.** `FileExporter` depends on `ExportConfig`, `FilenameGenerator`,
-  `UrlResolver`, `ExportEngine`, and `ExportCompletionHandler` — all injected, all swappable. See
+  `UrlResolver`, `ExportEngine`, and `ExportCompletionHandler` - all injected, all swappable. See
   [Swapping Implementations](/advanced/swapping-implementations).
 - **Immutable value objects.** `ExportConfig`, `StyleConfig`, `CsvSettings`, `ExportResult`, and
-  `CompletionConfig` are `readonly` DTOs — predictable and safe to pass around.
+  `CompletionConfig` are `readonly` DTOs - predictable and safe to pass around.
 - **Laziness for scale.** `ExportSheet::rows()` is always a generator; query sources stream from an
   unbuffered cursor; CSV writes as it reads. Memory stays flat as row count grows.
 - **Serialization for the queue.** Every `ExportSheet` implements `__serialize()`/`__unserialize()`,
   wrapping closures in `SerializableClosure` so exports can cross the queue boundary.
 - **One completion path.** `ExportCompletionHandler` runs the same event/notify/callback/email logic
   for both sync and queued exports, so behavior never diverges.
-- **Quality gates.** PHPStan level max (Larastan), a full Pest suite that runs in parallel.
+- **Checks.** The project uses PHPStan with Larastan and has a Pest test suite that can run in parallel.
 
 ## Extension points
 

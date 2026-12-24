@@ -17,7 +17,7 @@ use Illuminate\Queue\SerializesModels;
 use Throwable;
 
 /**
- * Reads and imports a single row window of a file — one queued job per chunk.
+ * Reads and imports a single row window of a file - one queued job per chunk.
  */
 final class ReadImportChunk implements ShouldQueue
 {

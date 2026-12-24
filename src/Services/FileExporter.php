@@ -558,7 +558,7 @@ final class FileExporter
     /**
      * Run a callback with the ExportResult once the export has finished.
      *
-     * On queue(), the callback runs after the file is written — it must be
+     * On queue(), the callback runs after the file is written - it must be
      * serializable (its captured variables too), as it is queued via the
      * chained completion job.
      *

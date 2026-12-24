@@ -101,4 +101,4 @@ consumed by `ExportCompletionHandler`.
 | `mailSubject` | `string\|null` | `null` | Runtime subject override. |
 | `mailAttachThreshold` | `int\|null` | `null` | Runtime attach-vs-link threshold. |
 
-Method: `hasWork(): bool` — true if any completion action is configured.
+Method: `hasWork(): bool` - true if any completion action is configured.

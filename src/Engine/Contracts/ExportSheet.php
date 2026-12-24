@@ -34,7 +34,7 @@ interface ExportSheet
     /**
      * Stream the mapped, serial-numbered data rows.
      *
-     * Must be lazy (a generator) — never materialize the full dataset.
+     * Must be lazy (a generator) - never materialize the full dataset.
      *
      * @return iterable<int, array<int, mixed>>
      */

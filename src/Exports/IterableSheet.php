@@ -11,7 +11,7 @@ use Closure;
 use Laravel\SerializableClosure\SerializableClosure;
 
 /**
- * Exports any iterable source — a plain array, a Generator, or an Iterator.
+ * Exports any iterable source - a plain array, a Generator, or an Iterator.
  *
  * Generators/iterators are consumed lazily (single pass). Array sources are
  * queue-serializable; generator sources are not, so use them for sync exports.

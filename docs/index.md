@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: Laravel File Export
-  text: Fluent exports & imports that scale
-  tagline: XLSX, CSV, TSV, ODS, HTML & PDF — from a 10-row collection to a 10M+ row table. Built directly on PhpSpreadsheet with its own in-house engine, no third-party Laravel-Excel wrapper.
+  text: Export and import files with Laravel
+  tagline: Write XLSX, CSV, TSV, ODS, HTML, and PDF files, or read spreadsheet data back into your app.
   actions:
     - theme: brand
       text: Get Started
@@ -18,23 +18,23 @@ hero:
 
 features:
   - icon: ⚡
-    title: Fluent, discoverable API
-    details: Chain methods on a single builder — every option surfaces via IDE autocomplete. No marker interfaces to memorize, no boilerplate export class for the common case.
+    title: Chainable API
+    details: Configure an export by chaining methods on the exporter. Use an exportable class when you want to reuse or organize the setup.
   - icon: 📦
     title: Six formats, one API
     details: XLSX, CSV, TSV, ODS, HTML and PDF. Delimited-text streams with no row limit; the rest render through PhpSpreadsheet writers.
   - icon: 🚀
-    title: Built to scale
-    details: Chunked query reads, automatic multi-sheet splitting past the 1,048,576-row limit, and O(1)-memory CSV streaming for unbounded exports.
+    title: Large exports
+    details: Query exports are read in chunks. Large XLSX and ODS exports can be split across sheets, while CSV and TSV are written row by row.
   - icon: 🧵
     title: Queue-native
-    details: Dispatch any export or import to the queue with one method. Mapping closures are serialized automatically; get notified on completion.
+    details: Queue exports and imports with one method. Mapping closures are serialized for queued jobs, and completion events are available.
   - icon: 📧
     title: Email & completion hooks
-    details: Email the finished file (attach if small, link if large), send a Notification, run a callback, or listen for the ExportCompleted event.
+    details: Email the finished file, send a notification, run a callback, or listen for the ExportCompleted event.
   - icon: 🧩
-    title: SOLID & swappable
-    details: Every dependency is constructor-injected behind a contract. Swap the filename strategy, URL resolver, or the entire rendering engine. PHPStan level max, fully tested with Pest.
+    title: Replaceable components
+    details: The filename strategy, URL resolver, and export engine are bound to contracts and can be replaced.
 ---
 
 ## At a glance
@@ -50,18 +50,14 @@ return FileExport::fromQuery(User::query())
     ->download();
 ```
 
-That is a styled, frozen-header, auto-filtered spreadsheet streamed straight to the browser —
-chunked from the database so it never loads every row into memory.
+This returns an XLSX download with a styled header and an auto-filter. Query results are read in
+chunks rather than loaded into memory all at once.
 
-## Why this package?
+## What it does
 
-- **No wrapper tax.** It talks to [PhpSpreadsheet](https://phpspreadsheet.readthedocs.io/) directly
-  instead of layering on `maatwebsite/excel`, so the dependency tree is leaner *and* the feature
-  set is larger. See the full [comparison](/comparison).
-- **Scales in both directions.** Tiny collections and 10M+ row tables use the same fluent API — the
-  engine picks streaming, chunking, or auto-splitting for you.
-- **Everything is a runtime override.** `config/file-export.php` supplies defaults; every one of them
-  can be changed per-export, per-request, per-tenant, without touching the config file.
+- It uses PhpSpreadsheet for spreadsheet, HTML, and PDF output. CSV and TSV use a separate writer. See the [comparison](/comparison) with `maatwebsite/excel`.
+- The same API accepts in-memory data and database queries. Query exports use chunking, and some formats can be split across sheets.
+- Values in `config/file-export.php` are defaults. You can override supported options on an individual export.
 
 <div class="tip custom-block" style="padding-top: 8px">
 

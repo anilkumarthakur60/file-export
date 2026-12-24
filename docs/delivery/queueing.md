@@ -20,11 +20,11 @@ file, writes it to disk, and runs any [completion actions](/delivery/completion-
 
 The job must be serializable onto the queue, so:
 
-- **`fromQuery()`** — pass a **factory closure** (`fn () => User::query()`), not a live builder. A live
+- **`fromQuery()`** - pass a **factory closure** (`fn () => User::query()`), not a live builder. A live
   Eloquent builder holds a DB connection that can't serialize; `queue()` throws
   `FileExportException::queueRequiresSerializableQuery()`.
-- **`fromArray()` / `fromCollection()`** — fine as-is.
-- **`fromGenerator()` / `fromIterator()`** — **not** serializable; use them only for synchronous
+- **`fromArray()` / `fromCollection()`** - fine as-is.
+- **`fromGenerator()` / `fromIterator()`** - **not** serializable; use them only for synchronous
   exports.
 
 Mapping closures, style callbacks, and (for view sheets) the view closure are wrapped in a
@@ -58,7 +58,7 @@ use Anil\FileExport\Facades\FileImport;
 FileImport::from('users.xlsx')->queue(new UserImport);
 ```
 
-Dispatches an `ImportFile` job — or one `ReadImportChunk` job per window when the importable
+Dispatches an `ImportFile` job - or one `ReadImportChunk` job per window when the importable
 implements `ReadsChunked`. See [Large & Queued Imports](/import/large-imports).
 
 ## The jobs

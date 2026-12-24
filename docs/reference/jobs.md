@@ -29,7 +29,7 @@ public function __construct(
 
 `handle(ExportEngine $engine, ExportCompletionHandler $handler, UrlResolver $urlResolver)`:
 
-1. `$engine->store(...)` — throws `FileExportException::storageFailed()` on `false`.
+1. `$engine->store(...)` - throws `FileExportException::storageFailed()` on `false`.
 2. Builds an `ExportResult` (URL from `$urlResolver->resolve()`).
 3. Unwraps the `SerializableClosure` callback.
 4. Delegates to `$handler->handle()` with a reconstructed `CompletionConfig`.
@@ -52,7 +52,7 @@ public function __construct(
 
 ## ReadImportChunk
 
-Reads and imports one row window — one job per chunk. Dispatched by `FileImporter::queue()` when the
+Reads and imports one row window - one job per chunk. Dispatched by `FileImporter::queue()` when the
 importable implements `ReadsChunked` (one job per window).
 
 ```php
@@ -65,7 +65,7 @@ public function __construct(
 ) {}
 ```
 
-- `handle(SpreadsheetReader $reader, FilesystemManager $filesystem, ExportConfig $config)` — resolves
+- `handle(SpreadsheetReader $reader, FilesystemManager $filesystem, ExportConfig $config)` - resolves
   a local path (downloading a remote file to a temp file when needed), calls
   `$reader->importChunk($importable, $path, $startRow, $endRow)`, and unlinks the temp file afterward.
 - `failed(Throwable $exception)` → dispatches `ImportFailed($importable, $exception)`.

@@ -1,7 +1,7 @@
 # Events
 
 The package dispatches events across the export and import lifecycles. Listen for them to observe,
-mutate, or react — from tweaking the workbook before it's saved to alerting on a failed import.
+mutate, or react - from tweaking the workbook before it's saved to alerting on a failed import.
 
 Register listeners anywhere (a service provider, `Event::listen()`, or `#[AsListener]`).
 
@@ -28,7 +28,7 @@ ExportCompleted        (after store()/queue write completes)
 ### Observe the render
 
 `WritingExport` / `ExportWritten` hand you the live `Spreadsheet`, and `WritingSheet` / `SheetWritten`
-hand you the `Worksheet` — a deep hook for anything the fluent API doesn't cover:
+hand you the `Worksheet` - a deep hook for anything the fluent API doesn't cover:
 
 ```php
 use Anil\FileExport\Events\SheetWritten;
@@ -42,8 +42,8 @@ Event::listen(SheetWritten::class, function (SheetWritten $e) {
 
 ### React to completion
 
-`ExportCompleted` is the go-to for "the file is ready" — it fires on both paths and carries the
-`ExportResult`:
+`ExportCompleted` fires after either a synchronous or queued export finishes. The event includes
+the `ExportResult`:
 
 ```php
 use Anil\FileExport\Events\ExportCompleted;
@@ -75,9 +75,9 @@ Event::listen(ImportFailed::class, function (ImportFailed $e) {
 
 ## Payload types
 
-- `Spreadsheet`, `Worksheet` — from `PhpOffice\PhpSpreadsheet`.
-- `ExportDocument`, `ExportSheet` — the package's engine types.
-- `ExportResult` — the [result DTO](/reference/dtos#exportresult).
+- `Spreadsheet`, `Worksheet` - from `PhpOffice\PhpSpreadsheet`.
+- `ExportDocument`, `ExportSheet` - the package's engine types.
+- `ExportResult` - the [result DTO](/reference/dtos#exportresult).
 
 All events use Laravel's `Dispatchable`; `ExportCompleted` also uses `SerializesModels`. See the
 [Events reference](/reference/events) for exact constructor signatures.

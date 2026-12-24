@@ -1,15 +1,15 @@
 # Testing
 
-The package's own suite is written in [Pest](https://pestphp.com/) on top of
-`orchestra/testbench`, and every dependency is constructor-injected — so exports are easy to test in
-your app too.
+The package tests use [Pest](https://pestphp.com/) and `orchestra/testbench`. In your app, use
+Laravel's storage, queue, mail, notification, and event fakes to test exports without relying on
+external services.
 
 ## Running the package's tests
 
 ```bash
 composer test               # vendor/bin/pest
 vendor/bin/pest --parallel  # runs in parallel
-composer analyse            # PHPStan level max (Larastan) — 0 errors
+composer analyse            # Run PHPStan with Larastan
 ```
 
 ## Testing exports in your app
@@ -49,7 +49,7 @@ expect($bytes)->toContain('Ada');
 
 ## Testing queued exports
 
-Queued exports dispatch a `PerformExport` job — assert with `Queue::fake()`:
+Queued exports dispatch a `PerformExport` job - assert with `Queue::fake()`:
 
 ```php
 use Anil\FileExport\Jobs\PerformExport;
@@ -88,7 +88,7 @@ For the `ExportCompleted` event, use `Event::fake()` and `Event::assertDispatche
 
 ## Mocking the engine
 
-The rendering engine is fully swappable via the `ExportEngine` contract — mock it to test your
+The rendering engine is fully swappable via the `ExportEngine` contract - mock it to test your
 controller/service logic without rendering anything:
 
 ```php
@@ -121,5 +121,5 @@ it('imports users', function () {
 });
 ```
 
-Queued imports dispatch `ImportFile` (or `ReadImportChunk` when chunked) — assert with `Queue::fake()`
+Queued imports dispatch `ImportFile` (or `ReadImportChunk` when chunked) - assert with `Queue::fake()`
 exactly as with exports.

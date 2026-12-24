@@ -87,7 +87,7 @@ enum ExportFormat: string
     /**
      * Create the PhpSpreadsheet writer for this format.
      *
-     * Not valid for delimited-text formats (CSV/TSV) — those are streamed by
+     * Not valid for delimited-text formats (CSV/TSV) - those are streamed by
      * the package's own writer.
      *
      * @throws FileExportException

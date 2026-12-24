@@ -2,7 +2,7 @@
 
 An importable is any plain object that implements one or more of these interfaces (all under
 `Anil\FileExport\Import\Contracts`). The `SpreadsheetReader` detects each via `instanceof` and adapts
-its behavior. They compose freely — mix and match to describe exactly what your import should do.
+its behavior. They compose freely - mix and match to describe exactly what your import should do.
 
 ## Catalog
 
@@ -66,7 +66,7 @@ public function endColumn(): string;   // e.g. "Z"
 
 Stops reading cells at a given column letter. Otherwise reads to the sheet's highest column.
 
-### `SkipsEmptyRows` *(marker — no methods)*
+### `SkipsEmptyRows` *(marker - no methods)*
 
 Skips any row where every cell is `null` or an empty string.
 
@@ -78,20 +78,20 @@ public function cellMap(): array;   // ['name' => 'B2', 'email' => 'B3']
 ```
 
 Reads specific cell coordinates into a keyed array instead of iterating rows. When present, row
-iteration and row-limit contracts are bypassed — the single mapped record still flows through
+iteration and row-limit contracts are bypassed - the single mapped record still flows through
 prepare/validation/model/receive steps (with row index `0`).
 
-### `EvaluatesFormulas` / `FormatsCellData` *(markers — no methods)*
+### `EvaluatesFormulas` / `FormatsCellData` *(markers - no methods)*
 
 Orthogonal cell-read modifiers applied to any read mode:
 
-- `EvaluatesFormulas` — read the **calculated result** of a formula cell rather than the raw formula.
-- `FormatsCellData` — read scalar cells **formatted** per their number format (e.g. a date renders as
+- `EvaluatesFormulas` - read the **calculated result** of a formula cell rather than the raw formula.
+- `FormatsCellData` - read scalar cells **formatted** per their number format (e.g. a date renders as
   the displayed string).
 
 ## Consuming the rows
 
-Pick how you receive data — a streaming per-row callback, or the whole set at once.
+Pick how you receive data - a streaming per-row callback, or the whole set at once.
 
 ### `HandlesEachRow`
 
@@ -155,28 +155,28 @@ class WorkbookImport implements ImportsMultipleSheets
 
 These have their own pages:
 
-- [Validation](/import/validation) — `ValidatesRows`, `PreparesForValidation`, `SkipsOnFailure`.
-- [Models & Persistence](/import/models-and-persistence) — `MapsToModel`, `BatchesInserts`,
+- [Validation](/import/validation) - `ValidatesRows`, `PreparesForValidation`, `SkipsOnFailure`.
+- [Models & Persistence](/import/models-and-persistence) - `MapsToModel`, `BatchesInserts`,
   `Upserts`, `SpecifiesUpsertColumns`, `SkipsDuplicates`, `SkipsOnError`.
-- [Large & Queued Imports](/import/large-imports) — `ReadsChunked`.
+- [Large & Queued Imports](/import/large-imports) - `ReadsChunked`.
 
 ## How contracts combine
 
-- **`MapsToModel` + `BatchesInserts`** — models buffered and written in bulk `insert`s of
+- **`MapsToModel` + `BatchesInserts`** - models buffered and written in bulk `insert`s of
   `batchSize()`, grouped per model class, instead of per-row `save()`.
-- **`MapsToModel` + `Upserts`** — bulk `upsert()` keyed by `uniqueBy()`; add `SpecifiesUpsertColumns`
+- **`MapsToModel` + `Upserts`** - bulk `upsert()` keyed by `uniqueBy()`; add `SpecifiesUpsertColumns`
   to limit updated columns, `BatchesInserts` to batch. `Upserts` wins over `SkipsDuplicates`.
-- **`MapsToModel` + `SkipsDuplicates`** — uses `insertOrIgnore`.
-- **`MapsToModel` + `SkipsOnError`** — persistence exceptions call `onError()` and are swallowed;
+- **`MapsToModel` + `SkipsDuplicates`** - uses `insertOrIgnore`.
+- **`MapsToModel` + `SkipsOnError`** - persistence exceptions call `onError()` and are swallowed;
   otherwise they propagate.
-- **`ValidatesRows` + `PreparesForValidation`** — the row is transformed first, then validated.
-- **`ValidatesRows` + `SkipsOnFailure`** — failures are recorded and the row is skipped; without it, a
+- **`ValidatesRows` + `PreparesForValidation`** - the row is transformed first, then validated.
+- **`ValidatesRows` + `SkipsOnFailure`** - failures are recorded and the row is skipped; without it, a
   failure throws `ValidationException`.
-- **`UsesHeadingRow` vs `StartsAtRow`** — `StartsAtRow` wins for the data start; `UsesHeadingRow`
+- **`UsesHeadingRow` vs `StartsAtRow`** - `StartsAtRow` wins for the data start; `UsesHeadingRow`
   still supplies heading keys and is honored by the chunk read filter.
 - **`ReadsChunked`** matters only via `queue()`; combine with `UsesHeadingRow` so each chunk job still
   loads the heading row.
 - **`MapsCells`** short-circuits row iteration entirely (row-window/skip-empty/`HandlesEachRow`/heading
   logic don't apply), but prepare/validation/model/receive still run on the single record.
-- **`ImportsMultipleSheets`** — the top-level object only routes sheets; each per-sheet importable
+- **`ImportsMultipleSheets`** - the top-level object only routes sheets; each per-sheet importable
   implements any of the above.

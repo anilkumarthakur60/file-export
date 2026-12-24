@@ -54,16 +54,16 @@ detects each via `instanceof`. For usage and combinations, see [Import Contracts
 ## Supporting types
 
 ### `ImportRow`
-`Anil\FileExport\Import\ImportRow` — received in `onRow()`.
+`Anil\FileExport\Import\ImportRow` - received in `onRow()`.
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `toArray()` | `array<int\|string, mixed>` | Row as an array — heading-keyed when headings are present, else indexed. |
+| `toArray()` | `array<int\|string, mixed>` | Row as an array - heading-keyed when headings are present, else indexed. |
 | `index()` | `int` | 1-based worksheet row number. |
 | `isEmpty()` | `bool` | `true` if every cell is `null`/`''`. |
 
 ### `Failure`
-`Anil\FileExport\Import\Failure` — received in `onFailure()`.
+`Anil\FileExport\Import\Failure` - received in `onFailure()`.
 
 | Property | Type | Description |
 | --- | --- | --- |

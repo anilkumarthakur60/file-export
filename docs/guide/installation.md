@@ -4,7 +4,7 @@
 
 - PHP **8.2+**
 - Laravel **11, 12, or 13**
-- `phpoffice/phpspreadsheet` 1.30+ / 2.x / 3.x — pulled in automatically
+- `phpoffice/phpspreadsheet` 1.30+ / 2.x / 3.x - pulled in automatically
 
 ## Install via Composer
 
@@ -12,7 +12,7 @@
 composer require anil/file-export
 ```
 
-The service provider `Anil\FileExport\Providers\FileExportServiceProvider` is **auto-discovered** —
+The service provider `Anil\FileExport\Providers\FileExportServiceProvider` is **auto-discovered** -
 no manual registration needed.
 
 ## Publish the configuration (optional)
@@ -35,7 +35,7 @@ php artisan vendor:publish --tag=file-export-views
 
 ## PDF support
 
-PDF export is not enabled by default — it needs a rendering driver. Install **one** of:
+PDF export is not enabled by default - it needs a rendering driver. Install **one** of:
 
 ```bash
 composer require mpdf/mpdf        # preferred
