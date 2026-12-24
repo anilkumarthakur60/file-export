@@ -1,4 +1,5 @@
 {
+  "packageManager": "pnpm@12.30.1",
   "name": "file-export-docs",
   "version": "1.0.0",
   "private": true,
